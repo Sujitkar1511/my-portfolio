@@ -117,18 +117,15 @@ function SkillIcon({ skill }) {
 
 function SkillCard({ skill, groupTitle, idx }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: false, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: 0.15 });
   const [displayLevel, setDisplayLevel] = useState(0);
 
   useEffect(() => {
     let rafId;
-    if (!inView) {
-      setDisplayLevel(0);
-      return;
-    }
+    if (!inView) return;
 
-    const duration = 950;
-    const delayMs = idx * 45;
+    const duration = 850;
+    const delayMs = Math.min(idx * 40, 200);
     let startTime = null;
 
     const timer = setTimeout(() => {
@@ -154,12 +151,12 @@ function SkillCard({ skill, groupTitle, idx }) {
     <motion.div
       ref={ref}
       key={`${groupTitle}-${skill.name}`}
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ duration: 0.35, delay: idx * 0.04 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35, delay: Math.min(idx * 0.035, 0.18) }}
       whileHover={{ y: -3 }}
-      className="glass-card group relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all"
+      className="glass-card group relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-colors"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -187,21 +184,16 @@ function SkillCard({ skill, groupTitle, idx }) {
           initial={{ width: '0%' }}
           animate={{ width: inView ? `${skill.level}%` : '0%' }}
           transition={{
-            duration: 0.95,
+            duration: 0.85,
             ease: [0.22, 1, 0.36, 1],
-            delay: idx * 0.045,
+            delay: Math.min(idx * 0.04, 0.2),
           }}
-          className="relative h-full overflow-hidden rounded-full"
+          className="h-full rounded-full"
           style={{
             background: `linear-gradient(90deg, ${skill.color}, #38bdf8)`,
-            boxShadow: `0 0 12px ${skill.color}66`,
+            willChange: 'width',
           }}
-        >
-          <span
-            className="animate-bar-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-            aria-hidden="true"
-          />
-        </motion.div>
+        />
       </div>
     </motion.div>
   );

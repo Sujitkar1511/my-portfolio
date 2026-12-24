@@ -31,13 +31,14 @@
   }
 }
 
-/* Custom Glassmorphism */
+/* Custom Glassmorphism — GPU-friendly crisp blur */
 .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.55);
+  transform: translateZ(0);
 }
 
 .glass-card:hover {

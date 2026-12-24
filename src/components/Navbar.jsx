@@ -16,16 +16,22 @@ export default function Navbar() {
   });
 
   useEffect(() => {
+    let ticking = false;
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const scrollPos = window.scrollY + 140;
-      for (const link of navLinks) {
-        const el = document.querySelector(link.href);
-        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          setActive(link.href);
-          break;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24);
+        const scrollPos = window.scrollY + 140;
+        for (const link of navLinks) {
+          const el = document.querySelector(link.href);
+          if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+            setActive(link.href);
+            break;
+          }
         }
-      }
+        ticking = false;
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

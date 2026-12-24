@@ -14,18 +14,14 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#0B1020] text-slate-100">
       <CustomCursor />
-      {/* Subtle fixed background grid & ambient glows */}
+      {/* Zero-blur GPU-friendly background grid & radial ambient glows */}
       <div className="pointer-events-none fixed inset-0 bg-grid opacity-55" aria-hidden="true" />
       <div
-        className="pointer-events-none fixed -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[120px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed top-1/3 -right-40 h-[460px] w-[460px] rounded-full bg-purple-600/18 blur-[120px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed bottom-0 left-1/4 h-[420px] w-[420px] rounded-full bg-cyan-500/12 blur-[120px]"
+        className="pointer-events-none fixed inset-0"
+        style={{
+          background:
+            'radial-gradient(620px circle at 10% 8%, rgba(37,99,235,0.22), transparent 60%), radial-gradient(560px circle at 92% 38%, rgba(147,51,234,0.18), transparent 60%), radial-gradient(520px circle at 32% 94%, rgba(6,182,212,0.14), transparent 60%)',
+        }}
         aria-hidden="true"
       />
 
