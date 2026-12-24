@@ -161,9 +161,13 @@ export default function Projects() {
           className="relative mx-auto flex h-[365px] w-full items-center justify-center sm:h-[410px]"
           style={{ perspective: '1400px' }}
         >
-          {/* Ambient glow behind active card */}
+          {/* Zero-blur GPU ambient glow behind active card */}
           <div
-            className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-tr from-blue-600/30 via-cyan-500/20 to-purple-600/30 blur-3xl"
+            className="pointer-events-none absolute h-80 w-80 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(37,99,235,0.28) 0%, rgba(6,182,212,0.14) 45%, transparent 72%)',
+            }}
             aria-hidden="true"
           />
 
@@ -206,11 +210,11 @@ export default function Projects() {
                   stiffness: 260,
                   damping: 24,
                 }}
-                style={{ zIndex, transformStyle: 'preserve-3d' }}
-                className={`absolute flex h-[325px] w-[240px] cursor-pointer select-none flex-col overflow-hidden rounded-3xl border backdrop-blur-xl transition-colors sm:h-[335px] sm:w-[290px] ${
+                style={{ zIndex, transformStyle: 'preserve-3d', willChange: 'transform, opacity' }}
+                className={`absolute flex h-[325px] w-[240px] cursor-pointer select-none flex-col overflow-hidden rounded-3xl border transition-colors md:backdrop-blur-md sm:h-[335px] sm:w-[290px] ${
                   isFront
-                    ? 'border-cyan-400/55 bg-[#0f172f]/95 shadow-[0_30px_70px_-15px_rgba(6,182,212,0.38)]'
-                    : 'border-white/15 bg-[#0d1429]/88 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)] hover:border-cyan-400/35'
+                    ? 'border-cyan-400/55 bg-[#0f172f]/95 shadow-[0_24px_55px_-18px_rgba(6,182,212,0.35)]'
+                    : 'border-white/15 bg-[#0d1429]/95 shadow-[0_16px_40px_-15px_rgba(0,0,0,0.7)] hover:border-cyan-400/35'
                 }`}
               >
                 {/* Deck Card Top Preview */}

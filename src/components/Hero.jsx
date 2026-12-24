@@ -194,9 +194,13 @@ export default function Hero() {
           transition={{ duration: 0.65, delay: 0.2 }}
           className="relative mx-auto flex h-[290px] w-[290px] max-w-full items-center justify-center sm:h-[380px] sm:w-[380px] lg:col-span-5 lg:h-[420px] lg:w-[420px]"
         >
-          {/* Ambient glow blending photo seamlessly into #0B1020 */}
+          {/* Zero-blur GPU ambient glow blending photo seamlessly into #0B1020 */}
           <div
-            className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-blue-600/45 via-cyan-500/25 to-purple-600/35 blur-3xl sm:inset-6"
+            className="pointer-events-none absolute -inset-4 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(37,99,235,0.38) 0%, rgba(6,182,212,0.18) 40%, rgba(147,51,234,0.12) 60%, transparent 72%)',
+            }}
             aria-hidden="true"
           />
 
@@ -204,10 +208,11 @@ export default function Hero() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+            style={{ willChange: 'transform' }}
             className="pointer-events-none absolute inset-1 rounded-full border border-dashed border-cyan-400/25 sm:inset-2"
             aria-hidden="true"
           >
-            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_14px_#22d3ee]" />
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
             <span className="absolute -bottom-1 left-1/3 h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_#c084fc]" />
           </motion.div>
 
@@ -215,6 +220,7 @@ export default function Hero() {
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+            style={{ willChange: 'transform' }}
             className="pointer-events-none absolute inset-6 rounded-full border border-white/10 border-t-blue-400/60 border-r-cyan-400/40 sm:inset-8"
             aria-hidden="true"
           />
@@ -238,7 +244,8 @@ export default function Hero() {
               key={tag.label}
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, delay: tag.delay, ease: 'easeInOut' }}
-              className={`absolute ${tag.pos} z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e162e]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 shadow-lg shadow-black/40 backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs`}
+              style={{ willChange: 'transform' }}
+              className={`absolute ${tag.pos} z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e162e]/95 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 shadow-lg shadow-black/40 md:bg-[#0e162e]/85 md:backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
               {tag.label}
@@ -250,7 +257,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.55 }}
-            className="absolute bottom-0 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/25 bg-[#0d152a]/90 px-3.5 py-1 text-[11px] font-medium text-slate-200 shadow-xl backdrop-blur-md sm:bottom-2 sm:px-4 sm:py-1.5 sm:text-xs"
+            className="absolute bottom-0 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/25 bg-[#0d152a]/95 px-3.5 py-1 text-[11px] font-medium text-slate-200 shadow-xl md:bg-[#0d152a]/90 md:backdrop-blur-md sm:bottom-2 sm:px-4 sm:py-1.5 sm:text-xs"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
