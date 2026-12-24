@@ -27,31 +27,29 @@ export default function Contact() {
     setFeedback('');
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: '5a8a2d46-b44b-41f5-814d-a8c7ff6cd5c4',
           name: form.name,
           email: form.email,
           message: form.message,
-          _subject: `New Portfolio Message from ${form.name}`,
-          _template: 'table',
-          _captcha: 'false',
+          subject: `New Portfolio Message from ${form.name}`,
+          from_name: 'Sujit Kar Portfolio',
         }),
       });
 
       const data = await res.json().catch(() => null);
 
-      if (!res.ok || data?.success === 'false' || data?.success === false) {
-        const msg = data?.message || '';
+      if (!res.ok || !data?.success) {
         setStatus('error');
         setFeedback(
-          msg
-            ? msg
-            : 'FormSubmit works best after deploying (Vercel/Netlify). Click "Open Mail App" below to send directly.'
+          data?.message ||
+            'Could not send message right now. Please try "Open Mail App" below.'
         );
         return;
       }
